@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Working and demo | Smart Hybrid EV Charging System</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js" defer></script>
+</head>
+<body data-page="working">
+<main class="wrap">
+<div class="intro"><h1>Working and demo</h1><p class="sub">How the system charges the batteries, how to operate it, and a short demonstration.</p></div>
+<div data-video="videos/demo.mp4" style="max-width:820px"></div>
+<section class="two">
+<div><h2>Principle of operation</h2>
+<ol class="steps">
+<li><b>Sources generate</b>The solar panel produces power from sunlight. The wind turbine, suspension generator and wheel dynamo produce power while they move.</li>
+<li><b>Output is conditioned</b>Each source goes through a rectifier or power conditioning circuit, as it needs.</li>
+<li><b>Power joins the DC bus</b>The protected DC bus guards against overvoltage, overcurrent and reverse current.</li>
+<li><b>Batteries charge separately</b>Two independent charging stages charge two 12 V batteries.</li>
+<li><b>The ESP32 supervises</b>It enables or disables charging paths when a safety limit is crossed, and shows readings on the LCD.</li>
+</ol></div>
+<div><h2>How to use it</h2>
+<ol class="steps">
+<li><b>Check the wiring</b>Both batteries, the four sources and the control unit must be connected, with no loose or bare wires.</li>
+<li><b>Set up outdoors</b>Place the vehicle in sunlight with the turbine free to turn and the wheels clear.</li>
+<li><b>Switch on the control unit</b>The LCD lights up and starts showing readings.</li>
+<li><b>Run the vehicle</b>The dynamo, suspension unit and turbine start producing power as it moves.</li>
+<li><b>Watch the LCD</b>Check source values, both battery voltages, charging status and temperature.</li>
+<li><b>If a path stops</b>The controller has hit a safety limit. Let it cool, check the wiring, then restart.</li>
+</ol></div>
+</section>
+</main>
+</body>
+</html>

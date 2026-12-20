@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Block diagram | Smart Hybrid EV Charging System</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js" defer></script>
+</head>
+<body data-page="diagram">
+<main class="wrap">
+<div class="intro"><h1>Block diagram</h1><p class="sub">Solid arrows carry power. Dashed arrows carry measurements and control signals.</p></div>
+<div class="svgwrap"><svg id="bd" viewBox="0 0 900 560" role="img" aria-label="Block diagram: four sources, conditioning, protected DC bus, two charging stages, two batteries, and an ESP32 with LCD."></svg></div>
+<section class="two">
+<div><h2>Power path</h2><ol class="list"><li>Each source is rectified or conditioned as it needs.</li><li>All sources feed one protected DC bus.</li><li>Two independent charging stages take power from the bus.</li><li>Each stage charges its own 12 V battery.</li></ol></div>
+<div><h2>Control path</h2><ol class="list"><li>The ESP32 measures source voltage and current.</li><li>It measures battery voltage, charging status and temperature.</li><li>It enables or disables each charging path at its safety limits.</li><li>Readings are shown on the 16×2 I2C LCD.</li></ol></div>
+</section>
+<script>
+const s=document.getElementById('bd'),NS='http://www.w3.org/2000/svg';
+const el=(t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x)e.textContent=x;s.appendChild(e);return e};
+s.insertAdjacentHTML('beforeend','<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1b1f23"/></marker><marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a8602a"/></marker></defs>');
+const B=(x,y,w,h,t,f,c)=>{el('rect',{x,y,width:w,height:h,rx:3,fill:f||'#fff',stroke:c||'#1b1f23','stroke-width':1.5});
+ t.split('|').forEach((l,i,a)=>el('text',{x:x+w/2,y:y+h/2+5-(a.length-1)*9+i*18,'text-anchor':'middle','font-family':'Barlow,Arial,sans-serif','font-size':15,fill:c==='#fff'?'#fff':'#1b1f23'},l))};
+const L=(d,dash)=>el('path',{d,fill:'none',stroke:dash?'#a8602a':'#1b1f23','stroke-width':1.6,'stroke-dasharray':dash?'6 5':'','marker-end':'url(#'+(dash?'c':'a')+')'});
+['Solar panel','Wind turbine','Suspension|generator','Wheel dynamo'].forEach((n,i)=>{const y=30+i*90;
+ B(20,y,160,64,n,'#e3efe9');B(240,y,150,64,i?'Rectifier':'Power|conditioning');L('M180 '+(y+32)+'H240');L('M390 '+(y+32)+'H470')});
+B(470,20,50,340,'','#10201b','#10201b');el('text',{transform:'translate(502 190) rotate(-90)','text-anchor':'middle','font-size':16,fill:'#fff','font-family':'Barlow,Arial,sans-serif'},'Protected DC bus');
+B(590,90,140,70,'Charging|stage 1');B(590,250,140,70,'Charging|stage 2');
+B(790,90,90,70,'Battery 1|12 V','#fdf1de');B(790,250,90,70,'Battery 2|12 V','#fdf1de');
+L('M520 110H590');L('M520 270H590');L('M730 110H790');L('M730 270H790');
+B(290,450,300,70,'ESP32 controller','#10201b','#fff');B(670,450,190,70,'16×2 I2C LCD','#e3efe9');
+L('M500 450V362',1);L('M590 485H670',1);L('M590 470H755V145H732',1);L('M755 305H732',1);
+el('text',{x:512,y:410,'font-size':13,fill:'#a8602a','font-family':'Barlow,Arial,sans-serif'},'voltage and current sensing');
+el('text',{x:765,y:420,'font-size':13,fill:'#a8602a','font-family':'Barlow,Arial,sans-serif','text-anchor':'middle'},'enable / disable');
+el('text',{x:290,y:545,'font-size':13,fill:'#59616a','font-family':'Barlow,Arial,sans-serif'},'Also measures battery voltage, charging status and temperature.');
+</script>
+</main>
+</body>
+</html>

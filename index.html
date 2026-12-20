@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home | Smart Hybrid EV Charging System</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="js/main.js" defer></script>
+<script src="js/model.js" defer></script>
+</head>
+<body data-page="home">
+<main class="wrap">
+<div class="intro">
+<h1>Smart Hybrid EV Charging System</h1>
+<p class="sub">Solar, wind, regenerative suspension and a wheel dynamo charge two separate 12 V batteries, watched over by an ESP32.</p>
+</div>
+<div id="stage" role="img" aria-label="Interactive 3D model of the project. Drag to rotate, scroll or pinch to zoom, tap a part to watch its video."></div>
+<div class="bar">
+<p id="cap"><b>Drag to rotate, then tap a part.</b> Each source opens its own video. The glowing control unit opens the full working demo.</p>
+<div data-chips></div>
+</div>
+<section>
+<h2>The energy sources</h2>
+<div data-devlist></div>
+</section>
+<section>
+<h2>About the project</h2>
+<p style="max-width:70ch">A small-scale electric vehicle that combines four energy sources. Each source is rectified or conditioned as needed and supplied to a protected DC bus. Independent charging stages charge two 12 V batteries, so the batteries are never wired directly together. An ESP32 monitors voltages, currents, charging status and temperature, and shows them on an LCD.</p>
+<p class="note">The wind turbine, wheel dynamo and suspension unit add some drag. The system supplements energy input and demonstrates energy recovery. It is not self-sustaining.</p>
+</section>
+</main>
+</body>
+</html>
