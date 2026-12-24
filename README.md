@@ -21,9 +21,5 @@ python -m http.server 8000
 ```
 Open http://localhost:8000
 
-## Publish on GitHub Pages
-1. Push this folder to a GitHub repository.
-2. Repository Settings, Pages, Source: "Deploy from a branch", branch `main`, folder `/ (root)`.
-3. Your site appears at `https://<username>.github.io/<repository>/`.
 
 The 3D model uses Three.js from a CDN, so the site needs internet access.
